@@ -1,16 +1,114 @@
-# React + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and responsive Loan EMI Calculator built using React. It helps users calculate their monthly loan instalments, total interest payable, and total repayment amount based on the loan amount, annual interest rate, and loan tenure.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Calculate monthly EMI using the standard EMI formula.
+- Display total interest and total payment.
+- Visualize the loan breakdown using a pie chart.
+- Validate loan amount, interest rate, and loan tenure.
+- Show individual error messages for invalid inputs.
+- Support 0% interest rate calculations.
+- Reset inputs and calculation results.
+- Responsive design for desktop and mobile devices.
+- Display currency values in Indian Rupees (₹).
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React.js** – Frontend development
+- **Vite** – Development and build tool
+- **JavaScript** – Calculation and application logic
+- **CSS3** – Styling and responsive design
+- **Recharts** – Pie chart visualization
 
-## Expanding the ESLint configuration
+## EMI Formula
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The calculator uses the standard EMI formula:
+
+\[
+EMI = \frac{P \times r \times (1+r)^n}{(1+r)^n-1}
+\]
+
+Where:
+
+- `P` = Principal loan amount
+- `r` = Monthly interest rate (Annual rate / 12 / 100)
+- `n` = Loan tenure in months
+
+For a 0% interest rate, the EMI is calculated as:
+
+`EMI = Principal Amount / Loan Tenure`
+
+## Getting Started
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd loan-emi-calculator
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in your terminal to view the application.
+
+## Input Validation
+
+The calculator includes the following validation rules:
+
+- Loan amount must be greater than zero.
+- Maximum loan amount is ₹10 crore.
+- Annual interest rate must be between 0% and 100%.
+- Loan tenure must be a whole number between 1 and 600 months.
+- All input fields are required.
+
+## Project Structure
+
+```text
+loan-emi-calculator/
+├── src/
+│   ├── components/
+│   │   └── EmiCalculator.jsx
+│   ├── utils/
+│   │   └── calculateEMI.js
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+## Future Improvements
+
+- Add yearly and monthly tenure options.
+- Add an EMI amortization schedule.
+- Allow users to download loan calculation results.
+
+## Author
+
+**Tannu Saniya**
+
+B.Tech – Computer Science and Engineering (AI & ML)
+
